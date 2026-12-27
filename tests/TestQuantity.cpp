@@ -44,6 +44,17 @@ BOOST_AUTO_TEST_CASE_TEMPLATE(
     BOOST_CHECK_EQUAL(quantity.get_value(), some_value_copy += some_diff);
 }
 
+BOOST_AUTO_TEST_CASE(test_binary_operators_found_by_adl)
+{
+    using quantity_type = ctu::Quantity<int, ExampleUnitDimA>;
+    const auto lhs = quantity_type(12);
+    const auto rhs = quantity_type(3);
+    BOOST_CHECK_EQUAL(operator+(lhs, rhs).get_value(), 15);
+    BOOST_CHECK_EQUAL(operator-(lhs, rhs).get_value(), 9);
+    BOOST_CHECK_EQUAL(operator*(lhs, rhs).get_value(), 36);
+    BOOST_CHECK_EQUAL(operator/(lhs, rhs).get_value(), 4);
+}
+
 BOOST_AUTO_TEST_CASE_TEMPLATE(test_add, UnitDimExample, UnitDimExamples)
 {
     using value_type = unsigned;
