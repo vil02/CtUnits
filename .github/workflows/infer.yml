@@ -35,7 +35,7 @@ jobs:
         uses: MarkusJx/install-boost@f9d34f6fe427b8f2ae424d7bf2a3ebccb0dae5a3 # v2.6.0
         id: install-boost
         with:
-          boost_version: 1.85.0
+          boost_version: 1.88.0
 
       - name: Install infer
         uses: srz-zumix/setup-infer@1d525f010139bd292024e37631d250c11fb458d2 # v1.1.3
