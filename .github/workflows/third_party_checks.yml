@@ -40,16 +40,9 @@ jobs:
         with:
           python-version: 3.14
 
-      - name: Create virtual environment
-        run: |
-          python3 -m venv ./venv
-          source ./venv/bin/activate
-          echo "PATH=${PATH}" >> "${GITHUB_ENV}"
-
       - name: Install gcovr
         run: |
-          python3 -m pip install --upgrade pip
-          python3 -m pip install gcovr
+          python -m pip install --require-hashes --only-binary :all: -r coverage_requirements_dev.txt
 
       - name: Run build-wrapper
         run: |
