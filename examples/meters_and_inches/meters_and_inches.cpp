@@ -1,4 +1,5 @@
 #include "../../CtUnits/CtUnits.hpp"
+#include <functional>
 #include <iostream>
 #include <type_traits>
 
@@ -26,6 +27,14 @@ int main()
     const auto distance_in_meters = DistanceInMeters(123.0);
     const DistanceInInches distance_in_inches =
         distance_in_meters / meter_to_inch;
+
+    // distance_in_meters + distance_in_inches would not compile.
+    // Convert both distances to the same unit before adding them.
+    static_assert(
+        !std::is_invocable_v<std::plus<>, DistanceInMeters, DistanceInInches>);
+    static_assert(
+        std::is_invocable_v<std::plus<>, DistanceInMeters, DistanceInMeters>);
+
     // note that
     static_assert(
         !std::is_same_v<
