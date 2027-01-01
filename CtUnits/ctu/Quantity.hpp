@@ -53,18 +53,16 @@ template <typename F, typename UnitsDimensions> class [[nodiscard]] Quantity
             { this_value -= other_value; });
     }
 
-    [[nodiscard]] constexpr Quantity<F, UnitsDimensions>
-    operator+(const Quantity<F, UnitsDimensions>& other) const
+    [[nodiscard]] friend constexpr Quantity
+    operator+(const Quantity& lhs, const Quantity& rhs)
     {
-        return Quantity<F, UnitsDimensions>(
-            this->get_value() + other.get_value());
+        return Quantity(lhs.get_value() + rhs.get_value());
     }
 
-    [[nodiscard]] constexpr Quantity<F, UnitsDimensions>
-    operator-(const Quantity<F, UnitsDimensions>& other) const
+    [[nodiscard]] friend constexpr Quantity
+    operator-(const Quantity& lhs, const Quantity& rhs)
     {
-        return Quantity<F, UnitsDimensions>(
-            this->get_value() - other.get_value());
+        return Quantity(lhs.get_value() - rhs.get_value());
     }
 
     [[nodiscard]] constexpr Quantity<F, UnitsDimensions> operator-() const
@@ -73,23 +71,23 @@ template <typename F, typename UnitsDimensions> class [[nodiscard]] Quantity
     }
 
     template <typename OtherUnitsDimensions>
-    [[nodiscard]] constexpr auto
-    operator*(const Quantity<F, OtherUnitsDimensions>& other) const
+    [[nodiscard]] friend constexpr auto
+    operator*(const Quantity& lhs, const Quantity<F, OtherUnitsDimensions>& rhs)
     {
         using result_units_dims = ctu::ud_operations::AddUdMaps<
             UnitsDimensions, OtherUnitsDimensions>;
         using result_type = Quantity<F, result_units_dims>;
-        return result_type(this->get_value() * other.get_value());
+        return result_type(lhs.get_value() * rhs.get_value());
     }
 
     template <typename OtherUnitsDimensions>
-    [[nodiscard]] constexpr auto
-    operator/(const Quantity<F, OtherUnitsDimensions>& other) const
+    [[nodiscard]] friend constexpr auto
+    operator/(const Quantity& lhs, const Quantity<F, OtherUnitsDimensions>& rhs)
     {
         using result_units_dims = ctu::ud_operations::SubstractUdMaps<
             UnitsDimensions, OtherUnitsDimensions>;
         using result_type = Quantity<F, result_units_dims>;
-        return result_type(this->get_value() / other.get_value());
+        return result_type(lhs.get_value() / rhs.get_value());
     }
 
     constexpr Quantity<F, UnitsDimensions>&
